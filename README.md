@@ -119,6 +119,7 @@ Pass these flags to `i add` when using `--manager grd`:
 | `--destination` | Destination directory for the binary             |
 | `--bin-name`    | Override the binary name after download          |
 | `--rename`      | Rename the installed binary                      |
+| `--include`     | Comma-separated asset-name substrings to require (grd >= 0.16.0) |
 | `--exclude`     | Comma-separated asset-name substrings to exclude |
 
 ```bash

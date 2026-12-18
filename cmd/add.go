@@ -19,6 +19,7 @@ type AddOptions struct {
 	Destination     string
 	BinName         string
 	Rename          string
+	Include         string
 	Exclude         string
 	FeaturesChanged bool
 }
@@ -152,6 +153,9 @@ func buildAddOptions(opts AddOptions, with []string) map[string]any {
 	}
 	if opts.Rename != "" {
 		options["rename"] = opts.Rename
+	}
+	if opts.Include != "" {
+		options["include"] = opts.Include
 	}
 	if opts.Exclude != "" {
 		options["exclude"] = opts.Exclude
@@ -337,13 +341,14 @@ var addCmd = &cobra.Command{
 		dest, _ := cmd.Flags().GetString("destination")
 		binName, _ := cmd.Flags().GetString("bin-name")
 		rename, _ := cmd.Flags().GetString("rename")
+		include, _ := cmd.Flags().GetString("include")
 		exclude, _ := cmd.Flags().GetString("exclude")
 		with, _ := cmd.Flags().GetStringSlice("with")
 		withChanged := cmd.Flags().Changed("with")
 		return runAdd(AddOptions{
 			Raw: args[0], Manager: mgr, Version: version,
 			Alias: alias, Destination: dest,
-			BinName: binName, Rename: rename, Exclude: exclude,
+			BinName: binName, Rename: rename, Include: include, Exclude: exclude,
 			FeaturesChanged: strings.Contains(args[0], "["),
 		}, with, withChanged)
 	},
@@ -359,6 +364,7 @@ func init() {
 	addCmd.Flags().String("destination", "", "Destination directory (grd)")
 	addCmd.Flags().String("bin-name", "", "Override binary name (grd)")
 	addCmd.Flags().String("rename", "", "Rename the installed binary (grd)")
+	addCmd.Flags().String("include", "", "Comma-separated asset-name substrings to require (grd)")
 	addCmd.Flags().String("exclude", "", "Comma-separated asset-name substrings to exclude (grd)")
 	addCmd.Flags().
 		StringSlice("with", nil, "Extra package(s) to include (uv only); repeatable or comma-separated, accepts name or name==version")
